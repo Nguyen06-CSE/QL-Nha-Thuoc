@@ -140,7 +140,7 @@ namespace QuanLyKhachHang.Views
             content.Children.Add(topCard);
 
             // ================= LỊCH SỬ MUA HÀNG CỦA TẤT CẢ KHÁCH HÀNG =================
-            var historyCard = Card("🕘  Lịch sử mua hàng của tất cả khách hàng");
+            var historyCard = Card("Lịch sử mua hàng của tất cả khách hàng");
             var historyStack = new StackPanel { Spacing = 10 };
 
             var hangDieuKhien = new DockPanel

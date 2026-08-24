@@ -623,5 +623,490 @@
     ],
     "QuaTangDoi": "Hộp đựng thuốc phân chia ngày",
     "DiemDoiQua": 300
+  },
+  
+  {
+    "MaDon": "DH002",
+    "MaKH": "KH002",
+    "TenKH": "Trần Thị Bích",
+    "SoTien": 65000,
+    "NgayTao": "2026-08-24T07:45:00",
+    "DiemCong": 65,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 125,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T002", "TenThuoc": "Amoxicillin 500mg", "SoLuong": 2, "DonGia": 15000 },
+      { "MaThuoc": "T008", "TenThuoc": "Nước muối sinh lý", "SoLuong": 7, "DonGia": 5000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": "Khách mua thêm nước muối"
+  },
+  {
+    "MaDon": "DH003",
+    "MaKH": "KH003",
+    "TenKH": "Lê Hoàng Cường",
+    "SoTien": 120000,
+    "NgayTao": "2026-08-24T08:30:15",
+    "DiemCong": 120,
+    "DiemSuDung": 100,
+    "TongDiemSauGiaoDich": 220,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T004", "TenThuoc": "Ibuprofen 400mg", "SoLuong": 10, "DonGia": 12000 }
+    ],
+    "QuaTangDoi": "Khẩu trang y tế",
+    "DiemDoiQua": 100,
+    "GhiChu": "Đổi điểm lấy khẩu trang"
+  },
+  {
+    "MaDon": "DH004",
+    "MaKH": "KH004",
+    "TenKH": "Phạm Văn Dũng",
+    "SoTien": 250000,
+    "NgayTao": "2026-08-24T09:05:00",
+    "DiemCong": 250,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 550,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T003", "TenThuoc": "Vitamin C 1000mg", "SoLuong": 10, "DonGia": 25000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH005",
+    "MaKH": "KH005",
+    "TenKH": "Nguyễn Thu Hà",
+    "SoTien": 80000,
+    "NgayTao": "2026-08-24T09:45:20",
+    "DiemCong": 80,
+    "DiemSuDung": 50,
+    "TongDiemSauGiaoDich": 180,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T006", "TenThuoc": "Loratadine 10mg", "SoLuong": 10, "DonGia": 8000 }
+    ],
+    "QuaTangDoi": "Nước rửa tay",
+    "DiemDoiQua": 50,
+    "GhiChu": "Khách bị dị ứng thời tiết"
+  },
+  {
+    "MaDon": "DH006",
+    "MaKH": "KH006",
+    "TenKH": "Đặng Quốc Bảo",
+    "SoTien": 150000,
+    "NgayTao": "2026-08-24T10:20:00",
+    "DiemCong": 150,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 350,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T007", "TenThuoc": "Men tiêu hóa Biosubtyl", "SoLuong": 5, "DonGia": 30000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH007",
+    "MaKH": "KH001",
+    "TenKH": "Nguyễn Văn An",
+    "SoTien": 45000,
+    "NgayTao": "2026-08-24T11:15:00",
+    "DiemCong": 45,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 495,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T002", "TenThuoc": "Amoxicillin 500mg", "SoLuong": 3, "DonGia": 15000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": "Khách quay lại mua thêm"
+  },
+  {
+    "MaDon": "DH008",
+    "MaKH": "KH007",
+    "TenKH": "Vũ Thị Yến",
+    "SoTien": 100000,
+    "NgayTao": "2026-08-24T12:05:30",
+    "DiemCong": 100,
+    "DiemSuDung": 100,
+    "TongDiemSauGiaoDich": 300,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T001", "TenThuoc": "Paracetamol 500mg", "SoLuong": 10, "DonGia": 10000 }
+    ],
+    "QuaTangDoi": "Cồn 70 độ",
+    "DiemDoiQua": 100,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH009",
+    "MaKH": "KH008",
+    "TenKH": "Bùi Xuân Phát",
+    "SoTien": 60000,
+    "NgayTao": "2026-08-24T13:40:00",
+    "DiemCong": 60,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 110,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T005", "TenThuoc": "Omeprazole 20mg", "SoLuong": 3, "DonGia": 20000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH010",
+    "MaKH": "KH009",
+    "TenKH": "Ngô Ngọc Lan",
+    "SoTien": 125000,
+    "NgayTao": "2026-08-24T14:25:10",
+    "DiemCong": 125,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 425,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T003", "TenThuoc": "Vitamin C 1000mg", "SoLuong": 5, "DonGia": 25000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": "Khách mua thanh toán thẻ"
+  },
+  {
+    "MaDon": "DH011",
+    "MaKH": "KH010",
+    "TenKH": "Lý Gia Hân",
+    "SoTien": 160000,
+    "NgayTao": "2026-08-24T15:50:00",
+    "DiemCong": 160,
+    "DiemSuDung": 150,
+    "TongDiemSauGiaoDich": 210,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T006", "TenThuoc": "Loratadine 10mg", "SoLuong": 20, "DonGia": 8000 }
+    ],
+    "QuaTangDoi": "Vitamin C sủi",
+    "DiemDoiQua": 150,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH012",
+    "MaKH": "KH002",
+    "TenKH": "Trần Thị Bích",
+    "SoTien": 90000,
+    "NgayTao": "2026-08-22T08:10:00",
+    "DiemCong": 90,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 215,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T007", "TenThuoc": "Men tiêu hóa Biosubtyl", "SoLuong": 3, "DonGia": 30000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH013",
+    "MaKH": "KH011",
+    "TenKH": "Đoàn Minh Tuấn",
+    "SoTien": 35000,
+    "NgayTao": "2026-08-21T10:05:00",
+    "DiemCong": 35,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 85,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T008", "TenThuoc": "Nước muối sinh lý", "SoLuong": 7, "DonGia": 5000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH014",
+    "MaKH": "KH012",
+    "TenKH": "Phan Thị Oanh",
+    "SoTien": 200000,
+    "NgayTao": "2026-08-21T14:30:00",
+    "DiemCong": 200,
+    "DiemSuDung": 200,
+    "TongDiemSauGiaoDich": 150,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T005", "TenThuoc": "Omeprazole 20mg", "SoLuong": 10, "DonGia": 20000 }
+    ],
+    "QuaTangDoi": "Nước rửa tay",
+    "DiemDoiQua": 200,
+    "GhiChu": "Mua theo đơn thuốc dạ dày"
+  },
+  {
+    "MaDon": "DH015",
+    "MaKH": "KH005",
+    "TenKH": "Nguyễn Thu Hà",
+    "SoTien": 50000,
+    "NgayTao": "2026-08-20T09:15:00",
+    "DiemCong": 50,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 150,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T001", "TenThuoc": "Paracetamol 500mg", "SoLuong": 5, "DonGia": 10000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH016",
+    "MaKH": "KH013",
+    "TenKH": "Hoàng Khắc Tiệp",
+    "SoTien": 300000,
+    "NgayTao": "2026-08-20T16:45:00",
+    "DiemCong": 300,
+    "DiemSuDung": 150,
+    "TongDiemSauGiaoDich": 450,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T003", "TenThuoc": "Vitamin C 1000mg", "SoLuong": 6, "DonGia": 25000 },
+      { "MaThuoc": "T007", "TenThuoc": "Men tiêu hóa Biosubtyl", "SoLuong": 5, "DonGia": 30000 }
+    ],
+    "QuaTangDoi": "Khẩu trang",
+    "DiemDoiQua": 150,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH017",
+    "MaKH": "KH014",
+    "TenKH": "Đinh Tiến Đạt",
+    "SoTien": 48000,
+    "NgayTao": "2026-08-19T08:20:00",
+    "DiemCong": 48,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 98,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T004", "TenThuoc": "Ibuprofen 400mg", "SoLuong": 4, "DonGia": 12000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH018",
+    "MaKH": "KH008",
+    "TenKH": "Bùi Xuân Phát",
+    "SoTien": 75000,
+    "NgayTao": "2026-08-19T11:10:00",
+    "DiemCong": 75,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 125,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T002", "TenThuoc": "Amoxicillin 500mg", "SoLuong": 5, "DonGia": 15000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH019",
+    "MaKH": "KH015",
+    "TenKH": "Lương Thu Trang",
+    "SoTien": 110000,
+    "NgayTao": "2026-08-18T13:20:00",
+    "DiemCong": 110,
+    "DiemSuDung": 50,
+    "TongDiemSauGiaoDich": 210,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T001", "TenThuoc": "Paracetamol 500mg", "SoLuong": 3, "DonGia": 10000 },
+      { "MaThuoc": "T006", "TenThuoc": "Loratadine 10mg", "SoLuong": 10, "DonGia": 8000 }
+    ],
+    "QuaTangDoi": "Băng gạc y tế",
+    "DiemDoiQua": 50,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH020",
+    "MaKH": "KH016",
+    "TenKH": "Trịnh Sảng",
+    "SoTien": 20000,
+    "NgayTao": "2026-08-18T17:05:00",
+    "DiemCong": 20,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 45,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T008", "TenThuoc": "Nước muối sinh lý", "SoLuong": 4, "DonGia": 5000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH021",
+    "MaKH": "KH001",
+    "TenKH": "Nguyễn Văn An",
+    "SoTien": 140000,
+    "NgayTao": "2026-08-18T19:30:00",
+    "DiemCong": 140,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 350,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T005", "TenThuoc": "Omeprazole 20mg", "SoLuong": 7, "DonGia": 20000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH022",
+    "MaKH": "KH017",
+    "TenKH": "Vương Đình Huệ",
+    "SoTien": 90000,
+    "NgayTao": "2026-08-15T08:00:00",
+    "DiemCong": 90,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 190,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T002", "TenThuoc": "Amoxicillin 500mg", "SoLuong": 6, "DonGia": 15000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH023",
+    "MaKH": "KH018",
+    "TenKH": "Hà Kiều Anh",
+    "SoTien": 40000,
+    "NgayTao": "2026-08-14T10:15:00",
+    "DiemCong": 40,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 80,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T006", "TenThuoc": "Loratadine 10mg", "SoLuong": 5, "DonGia": 8000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH024",
+    "MaKH": "KH006",
+    "TenKH": "Đặng Quốc Bảo",
+    "SoTien": 250000,
+    "NgayTao": "2026-08-12T14:40:00",
+    "DiemCong": 250,
+    "DiemSuDung": 200,
+    "TongDiemSauGiaoDich": 250,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T003", "TenThuoc": "Vitamin C 1000mg", "SoLuong": 10, "DonGia": 25000 }
+    ],
+    "QuaTangDoi": "Nước rửa tay",
+    "DiemDoiQua": 200,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH025",
+    "MaKH": "KH019",
+    "TenKH": "Tạ Quang Bửu",
+    "SoTien": 150000,
+    "NgayTao": "2026-08-10T09:25:00",
+    "DiemCong": 150,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 300,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T007", "TenThuoc": "Men tiêu hóa Biosubtyl", "SoLuong": 5, "DonGia": 30000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH026",
+    "MaKH": "KH020",
+    "TenKH": "Chu Văn An",
+    "SoTien": 60000,
+    "NgayTao": "2026-08-08T16:10:00",
+    "DiemCong": 60,
+    "DiemSuDung": 50,
+    "TongDiemSauGiaoDich": 60,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T004", "TenThuoc": "Ibuprofen 400mg", "SoLuong": 5, "DonGia": 12000 }
+    ],
+    "QuaTangDoi": "Băng gạc y tế",
+    "DiemDoiQua": 50,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH027",
+    "MaKH": "KH012",
+    "TenKH": "Phan Thị Oanh",
+    "SoTien": 100000,
+    "NgayTao": "2026-08-07T11:00:00",
+    "DiemCong": 100,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 150,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T005", "TenThuoc": "Omeprazole 20mg", "SoLuong": 5, "DonGia": 20000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH028",
+    "MaKH": "KH021",
+    "TenKH": "Hồ Ngọc Hà",
+    "SoTien": 20000,
+    "NgayTao": "2026-08-05T08:45:00",
+    "DiemCong": 20,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 70,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T001", "TenThuoc": "Paracetamol 500mg", "SoLuong": 2, "DonGia": 10000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH029",
+    "MaKH": "KH022",
+    "TenKH": "Lý Nhã Kỳ",
+    "SoTien": 180000,
+    "NgayTao": "2026-08-03T15:20:00",
+    "DiemCong": 180,
+    "DiemSuDung": 150,
+    "TongDiemSauGiaoDich": 280,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T007", "TenThuoc": "Men tiêu hóa Biosubtyl", "SoLuong": 6, "DonGia": 30000 }
+    ],
+    "QuaTangDoi": "Khẩu trang",
+    "DiemDoiQua": 150,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH030",
+    "MaKH": "KH023",
+    "TenKH": "Mai Phương Thúy",
+    "SoTien": 75000,
+    "NgayTao": "2026-08-02T10:30:00",
+    "DiemCong": 75,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 125,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T003", "TenThuoc": "Vitamin C 1000mg", "SoLuong": 3, "DonGia": 25000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
+  },
+  {
+    "MaDon": "DH031",
+    "MaKH": "KH009",
+    "TenKH": "Ngô Ngọc Lan",
+    "SoTien": 45000,
+    "NgayTao": "2026-08-01T09:00:00",
+    "DiemCong": 45,
+    "DiemSuDung": 0,
+    "TongDiemSauGiaoDich": 300,
+    "DanhSachThuoc": [
+      { "MaThuoc": "T008", "TenThuoc": "Nước muối sinh lý", "SoLuong": 9, "DonGia": 5000 }
+    ],
+    "QuaTangDoi": null,
+    "DiemDoiQua": 0,
+    "GhiChu": ""
   }
+
 ]

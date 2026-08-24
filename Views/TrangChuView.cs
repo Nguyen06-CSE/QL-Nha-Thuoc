@@ -19,20 +19,15 @@ namespace QuanLyKhachHang.Views
         // Callback: param 1 là tabIndex (1: Khách hàng, 2: Đơn hàng), param 2 là maKH (nếu có)
         private readonly Action<int, string?>? _moTabAction;
 
-        private readonly ComboBox _cboThoiGian = new() { Width = 130 };
+        // Biến lưu trữ index thời gian đang chọn (0: Tất cả, 1: Hôm nay, 2: Tuần này, 3: Tháng này, 4: Năm nay)
+        private int _thoiGianLocIndex = 2; 
+
         private readonly TextBlock _txtTongKhach = new();
         private readonly TextBlock _txtTongDon = new();
         private readonly TextBlock _txtTongDoanhThu = new();
         private readonly TextBlock _txtTongDiem = new();
 
-
-        //  // ---- Khung Dashboard bổ sung ----
-        // private readonly TextBlock _txtKhachVip = new();
-        // private readonly TextBlock _txtKhachMoiThang = new();
-        // private readonly TextBlock _txtTyLeHoanThanh = new();
-
-
-        // Khung tạo các ô thống kê gọn nhẹ (Đã bỏ phần nhãn tăng giảm)
+        // Khung tạo các ô thống kê gọn nhẹ
         private Border TaoTheNho(string tieuDe, TextBlock txtGiaTri)
         {
             var lblTieuDe = new TextBlock
@@ -62,49 +57,9 @@ namespace QuanLyKhachHang.Views
             };
         }
 
-        // // Code hàm TaoTheNho cũ có hiển thị nhãn tăng giảm
-        // private Border TaoTheNho(string tieuDe, TextBlock txtGiaTri, string tangTruong, string accentColor)
-        // {
-        //     var lblTieuDe = new TextBlock
-        //     {
-        //         Text = tieuDe,
-        //         Foreground = new SolidColorBrush(Color.Parse("#7A8699")), // Xám trung tính
-        //         FontSize = 13,
-        //         Margin = new Thickness(0, 0, 0, 8)
-        //     };
-        //
-        //     txtGiaTri.FontSize = 24;
-        //     txtGiaTri.FontWeight = FontWeight.Bold;
-        //     txtGiaTri.Foreground = new SolidColorBrush(Color.Parse("#2B3547"));
-        //
-        //     var lblTangTruong = new TextBlock
-        //     {
-        //         Text = tangTruong,
-        //         Foreground = new SolidColorBrush(Color.Parse("#35A17E")), // Xanh lá đậm
-        //         FontSize = 12,
-        //         FontWeight = FontWeight.Medium,
-        //         Margin = new Thickness(0, 8, 0, 0)
-        //     };
-        //     var stack = new StackPanel { Children = { lblTieuDe, txtGiaTri, lblTangTruong } };
-        //
-        //     return new Border
-        //     {
-        //         Width = 280,
-        //         Padding = new Thickness(20),
-        //         Margin = new Thickness(0, 0, 15, 15),
-        //         Background = Brushes.White,
-        //         CornerRadius = new CornerRadius(16),
-        //         BorderBrush = new SolidColorBrush(Color.Parse("#E8ECF3")),
-        //         BorderThickness = new Thickness(1),
-        //         Child = stack
-        //     };
-        // }
-
         // ---- Khung "Tạo hoá đơn nhanh": tìm khách hàng theo SĐT kiểu real-time ----
         private readonly TextBox _txtTimSdt = new() { Width = 220, Watermark = "Nhập số điện thoại..." };
-
         private readonly TextBlock _lblThongBao = new() { FontSize = 12, IsVisible = false };
-
         private readonly ListBox _lbGoiY = new()
         {
             IsVisible = false,
@@ -112,8 +67,6 @@ namespace QuanLyKhachHang.Views
             Width = 420,
             HorizontalAlignment = HorizontalAlignment.Left
         };
-
-
         private readonly Button _btnThemKhach = new()
         {
             Content = "➕ Thêm khách hàng",
@@ -121,7 +74,6 @@ namespace QuanLyKhachHang.Views
             Foreground = Brushes.White,
             IsVisible = false
         };
-
         private readonly Button _btnTaoHoaDon = new()
         {
             Content = "🧾 Tạo hoá đơn",
@@ -149,25 +101,56 @@ namespace QuanLyKhachHang.Views
                 VerticalAlignment = VerticalAlignment.Center
             });
 
-            _cboThoiGian.ItemsSource = new[] { "Tất cả", "Hôm nay", "Tuần này", "Tháng này", "Năm nay" };
-            _cboThoiGian.SelectedIndex = 2; // Mặc định là Tuần này
-            _cboThoiGian.SelectionChanged += (s, e) => CapNhatThongKe();
-            hangTieuDe.Children.Add(_cboThoiGian);
+            // Giao diện chọn thời gian bằng RadioButton
+            var panelLocThoiGian = new StackPanel 
+            { 
+                Orientation = Orientation.Horizontal, 
+                Spacing = 15,
+                Margin = new Thickness(30, 0, 0, 0), // Tạo khoảng cách với tiêu đề
+                VerticalAlignment = VerticalAlignment.Center 
+            };
+
+            panelLocThoiGian.Children.Add(new TextBlock
+            {
+                Text = "Xem giao dịch theo:",
+                VerticalAlignment = VerticalAlignment.Center,
+                Foreground = new SolidColorBrush(Color.Parse("#5c6b89"))
+            });
+
+            string[] cacMocThoiGian = { "Tất cả", "Hôm nay", "Tuần này", "Tháng này", "Năm nay" };
+            for (int i = 0; i < cacMocThoiGian.Length; i++)
+            {
+                var rdo = new RadioButton
+                {
+                    Content = cacMocThoiGian[i],
+                    GroupName = "BoLocThoiGian",
+                    IsChecked = (i == 2), // Mặc định chọn "Tuần này" (Index 2)
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+
+                int currentIndex = i;
+                rdo.IsCheckedChanged += (s, e) =>
+                {
+                    if (rdo.IsChecked == true)
+                    {
+                        _thoiGianLocIndex = currentIndex;
+                        CapNhatThongKe();
+                    }
+                };
+
+                panelLocThoiGian.Children.Add(rdo);
+            }
+
+            hangTieuDe.Children.Add(panelLocThoiGian);
             goc.Children.Add(hangTieuDe);
 
-            // Gắn giao diện 4 thẻ thống kê không có phần phần trăm tăng giảm
+            // Gắn giao diện 4 thẻ thống kê
             var hangThe = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 20, 0, 0) };
 
             hangThe.Children.Add(TaoTheNho("Tổng doanh thu", _txtTongDoanhThu));
             hangThe.Children.Add(TaoTheNho("Tổng hóa đơn", _txtTongDon));
             hangThe.Children.Add(TaoTheNho("Tổng điểm tích lũy", _txtTongDiem));
             hangThe.Children.Add(TaoTheNho("Tổng khách hàng", _txtTongKhach));
-
-            // // Code cũ dạng tĩnh
-            // hangThe.Children.Add(TaoTheNho("Tổng doanh thu ", _txtTongDoanhThu, "↑ 15% so với hôm qua", "#5B8EF2"));
-            // hangThe.Children.Add(TaoTheNho("Tổng hóa đơn", _txtTongDon, "↑ 10% so với hôm qua", "#3FBF8F"));
-            // hangThe.Children.Add(TaoTheNho("Tổng điểm tích lũy", _txtTongDiem, "↑ 5% so với hôm qua", "#9B85F0"));
-            // hangThe.Children.Add(TaoTheNho("Tổng khách hàng", _txtTongKhach, "↑ 2% so với hôm qua", "#F0B34E"));
 
             goc.Children.Add(hangThe);
 
@@ -182,7 +165,6 @@ namespace QuanLyKhachHang.Views
                 BorderThickness = new Thickness(1)
             };
 
-
             var panelNhanh = new StackPanel { Spacing = 10 };
             panelNhanh.Children.Add(new TextBlock { Text = "Tạo hoá đơn nhanh", FontWeight = FontWeight.Bold, FontSize = 15 });
 
@@ -192,7 +174,7 @@ namespace QuanLyKhachHang.Views
             hangNhap.Children.Add(_btnThemKhach);
             hangNhap.Children.Add(_btnTaoHoaDon);
 
-            // Hiển thị mỗi dòng gợi ý dạng "Mã KH - Họ tên - SĐT - Điểm" thay vì ToString() mặc định của KhachHang
+            // Hiển thị mỗi dòng gợi ý dạng "Mã KH - Họ tên - SĐT - Điểm"
             _lbGoiY.ItemTemplate = new FuncDataTemplate<KhachHang>((kh, ns) =>
                 new TextBlock
                 {
@@ -213,31 +195,26 @@ namespace QuanLyKhachHang.Views
             khungNhanh.Child = panelNhanh;
             goc.Children.Add(khungNhanh);
 
-
             //====================================== 3. KHUNG DASHBOARD BỔ SUNG (TÙY CHỌN) ======================================
-
-
             var khungChua2BieuDo = new Grid
             {
-                ColumnDefinitions = new ColumnDefinitions("*, *"), // Chia đều 2 cột bằng nhau
+                ColumnDefinitions = new ColumnDefinitions("*, *"),
                 Margin = new Thickness(0, 10, 0, 0)
             };
 
-            // 1. Biểu đồ đường doanh thu (Cột trái)
+            // 1. Biểu đồ đường doanh thu
             var bieuDoLine = new BieuDoDoanhThuLineView(_data);
             Grid.SetColumn(bieuDoLine, 0);
             bieuDoLine.Margin = new Thickness(0, 0, 5, 0);
             khungChua2BieuDo.Children.Add(bieuDoLine);
 
-            // 2. Biểu đồ tròn doanh thu (Cột phải)
+            // 2. Biểu đồ tròn doanh thu
             var bieuDoTron = new BieuDoTron(_data);
             Grid.SetColumn(bieuDoTron, 1);
             bieuDoTron.Margin = new Thickness(5, 0, 0, 0);
             khungChua2BieuDo.Children.Add(bieuDoTron);
 
             goc.Children.Add(khungChua2BieuDo);
-
-
 
             var ghiChuView = new GhiChuView(_data);
             var khungDanhSach = new Border
@@ -257,22 +234,14 @@ namespace QuanLyKhachHang.Views
             CapNhatThongKe();
         }
 
-        /// <summary>
-        /// [COMMAND: XỬ LÝ GIAO DIỆN PHẦN THỐNG KÊ & BỘ LỌC]
-        /// Hàm này lọc dữ liệu thực tế từ _data theo khoảng thời gian được chọn trong _cboThoiGian:
-        /// - SelectedIndex = 0: Tất cả hóa đơn
-        /// - SelectedIndex = 1: Các hóa đơn trong Hôm nay
-        /// - SelectedIndex = 2: Các hóa đơn trong Tuần này
-        /// - SelectedIndex = 3: Các hóa đơn trong Tháng này
-        /// - SelectedIndex = 4: Các hóa đơn trong Năm nay
-        /// </summary>
         private void CapNhatThongKe()
         {
             DateTime ngayHienTai = DateTime.Now;
 
             var donHangLoc = _data.DanhSachDonHang.AsEnumerable();
 
-            switch (_cboThoiGian.SelectedIndex)
+            // Sử dụng _thoiGianLocIndex thay vì _cboThoiGian.SelectedIndex
+            switch (_thoiGianLocIndex)
             {
                 case 1: // Hôm nay
                     {
@@ -283,61 +252,42 @@ namespace QuanLyKhachHang.Views
                             d.NgayTao >= dauNgay &&
                             d.NgayTao < dauNgayMai
                         );
-
                         break;
                     }
-
                 case 2: // Tuần này: Thứ 2 -> Chủ nhật
                     {
-                        int soNgayTuThuHai =
-                            ((int)ngayHienTai.DayOfWeek + 6) % 7;
-
-                        DateTime dauTuan =
-                            ngayHienTai.Date.AddDays(-soNgayTuThuHai);
-
-                        DateTime dauTuanSau =
-                            dauTuan.AddDays(7);
+                        int soNgayTuThuHai = ((int)ngayHienTai.DayOfWeek + 6) % 7;
+                        DateTime dauTuan = ngayHienTai.Date.AddDays(-soNgayTuThuHai);
+                        DateTime dauTuanSau = dauTuan.AddDays(7);
 
                         donHangLoc = donHangLoc.Where(d =>
                             d.NgayTao >= dauTuan &&
                             d.NgayTao < dauTuanSau
                         );
-
                         break;
                     }
-
                 case 3: // Tháng này
                     {
-                        DateTime dauThang =
-                            new DateTime(ngayHienTai.Year, ngayHienTai.Month, 1);
-
-                        DateTime dauThangSau =
-                            dauThang.AddMonths(1);
+                        DateTime dauThang = new DateTime(ngayHienTai.Year, ngayHienTai.Month, 1);
+                        DateTime dauThangSau = dauThang.AddMonths(1);
 
                         donHangLoc = donHangLoc.Where(d =>
                             d.NgayTao >= dauThang &&
                             d.NgayTao < dauThangSau
                         );
-
                         break;
                     }
-
                 case 4: // Năm nay
                     {
-                        DateTime dauNam =
-                            new DateTime(ngayHienTai.Year, 1, 1);
-
-                        DateTime dauNamSau =
-                            dauNam.AddYears(1);
+                        DateTime dauNam = new DateTime(ngayHienTai.Year, 1, 1);
+                        DateTime dauNamSau = dauNam.AddYears(1);
 
                         donHangLoc = donHangLoc.Where(d =>
                             d.NgayTao >= dauNam &&
                             d.NgayTao < dauNamSau
                         );
-
                         break;
                     }
-
                 case 0: // Tất cả
                 default:
                     break;
@@ -345,77 +295,23 @@ namespace QuanLyKhachHang.Views
 
             var danhSachDon = donHangLoc.ToList();
 
-            // Tổng doanh thu
-            _txtTongDoanhThu.Text =
-                $"{danhSachDon.Sum(d => d.ThanhTien):N0} đ";
+            _txtTongDoanhThu.Text = $"{danhSachDon.Sum(d => d.ThanhTien):N0} đ";
+            _txtTongDon.Text = danhSachDon.Count.ToString("N0");
+            _txtTongDiem.Text = danhSachDon.Sum(d => d.DiemCong).ToString("N0");
 
-            // Tổng hóa đơn
-            _txtTongDon.Text =
-                danhSachDon.Count.ToString("N0");
-
-            // Tổng điểm tích lũy từ các hóa đơn
-            _txtTongDiem.Text =
-                danhSachDon.Sum(d => d.DiemCong).ToString("N0");
-
-            // Tổng khách hàng
-            if (_cboThoiGian.SelectedIndex == 0)
+            if (_thoiGianLocIndex == 0)
             {
-                // Tất cả khách hàng trong hệ thống
-                _txtTongKhach.Text =
-                    _data.DanhSachKhachHang.Count.ToString("N0");
+                _txtTongKhach.Text = _data.DanhSachKhachHang.Count.ToString("N0");
             }
             else
             {
-                // Khách hàng có phát sinh đơn trong khoảng thời gian
-                _txtTongKhach.Text =
-                    danhSachDon
-                        .Select(d => d.MaKH)
-                        .Distinct()
-                        .Count()
-                        .ToString("N0");
+                _txtTongKhach.Text = danhSachDon.Select(d => d.MaKH).Distinct().Count().ToString("N0");
             }
         }
 
-        // // Code hàm CapNhatThongKe cũ
-        // private void CapNhatThongKe()
-        // {
-        //     DateTime ngayHienTai = DateTime.Now;
-        //     var donHangLoc = _data.DanhSachDonHang.AsEnumerable();
-        //
-        //     switch (_cboThoiGian.SelectedIndex)
-        //     {
-        //         case 1:
-        //             donHangLoc = donHangLoc.Where(d => d.NgayTao.Date == ngayHienTai.Date);
-        //             break;
-        //         case 2:
-        //             var dauTuan = ngayHienTai.Date.AddDays(-(int)ngayHienTai.DayOfWeek + (int)DayOfWeek.Monday);
-        //             donHangLoc = donHangLoc.Where(d => d.NgayTao.Date >= dauTuan);
-        //             break;
-        //         case 3:
-        //             donHangLoc = donHangLoc.Where(d => d.NgayTao.Month == ngayHienTai.Month && d.NgayTao.Year == ngayHienTai.Year);
-        //             break;
-        //         case 4:
-        //             donHangLoc = donHangLoc.Where(d => d.NgayTao.Year == ngayHienTai.Year);
-        //             break;
-        //     }
-        //
-        //     var danhSachDon = donHangLoc.ToList();
-        //     _txtTongKhach.Text = _data.DanhSachKhachHang.Count.ToString();
-        //     _txtTongDon.Text = danhSachDon.Count.ToString();
-        //     _txtTongDoanhThu.Text = $"{danhSachDon.Sum(d => d.ThanhTien):N0} đ";
-        //     _txtTongDiem.Text = _data.DanhSachKhachHang.Sum(kh => kh.DiemTichLuy).ToString();
-        // }
-
-        /// <summary>
-        /// [COMMAND: XỬ LÝ GIAO DIỆN Ô NHẬP SỐ ĐIỆN THOẠI (REAL-TIME SEARCH)]
-        /// Hàm này tự động chạy mỗi khi người dùng gõ ký tự vào ô "Số điện thoại" (_txtTimSdt).
-        /// Dùng để tìm kiếm khách hàng, hiển thị kết quả gợi ý hoặc bật nút "Thêm khách hàng" nếu chưa có.
-        /// </summary>
         private void TxtTimSdt_TextChanged(object? sender, TextChangedEventArgs e)
         {
             string chuoiTim = _txtTimSdt.Text?.Trim() ?? string.Empty;
-
-            // Mỗi lần gõ lại coi như chưa chọn khách hàng nào, tránh tạo nhầm hoá đơn cho lựa chọn cũ
             _khachHangTimThay = null;
             _btnTaoHoaDon.IsVisible = false;
 
@@ -452,11 +348,6 @@ namespace QuanLyKhachHang.Views
             }
         }
 
-        /// <summary>
-        /// [COMMAND: XỬ LÝ GIAO DIỆN CHỌN DÒNG TRONG DANH SÁCH GỢI Ý]
-        /// Hàm này chạy khi người dùng click chọn 1 khách hàng cụ thể trong khung danh sách gợi ý bên dưới ô SĐT,
-        /// giúp kích hoạt hiển thị nút "Tạo hoá đơn".
-        /// </summary>
         private void LbGoiY_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             _khachHangTimThay = _lbGoiY.SelectedItem as KhachHang;
@@ -474,11 +365,6 @@ namespace QuanLyKhachHang.Views
             }
         }
 
-        /// <summary>
-        /// [COMMAND: XỬ LÝ GIAO DIỆN NHẤP ĐÚP (DOUBLE-CLICK) VÀO GỢI Ý]
-        /// Hàm này chạy khi người dùng nhấp đúp chuột vào một khách hàng trong danh sách gợi ý,
-        /// giúp chuyển thẳng qua màn hình/tab tạo hoá đơn cho khách hàng đó.
-        /// </summary>
         private void LbGoiY_DoubleTapped(object? sender, TappedEventArgs e)
         {
             if (_lbGoiY.SelectedItem is KhachHang kh)
@@ -488,11 +374,6 @@ namespace QuanLyKhachHang.Views
             }
         }
 
-        /// <summary>
-        /// [COMMAND: XỬ LÝ GIAO DIỆN NÚT "THÊM KHÁCH HÀNG"]
-        /// Hàm này chạy khi người dùng bấm nút "➕ Thêm khách hàng" (hiện lên lúc không tìm thấy SĐT),
-        /// mở cửa sổ popup/dialog để thêm mới khách hàng vào hệ thống.
-        /// </summary>
         private async void BtnThemKhach_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
             string sdtHienTai = _txtTimSdt.Text?.Trim() ?? "";
@@ -511,45 +392,16 @@ namespace QuanLyKhachHang.Views
                 _data.ThemKhachHang(cuaSo.KetQua);
                 CapNhatThongKe();
                 _txtTimSdt.Text = cuaSo.KetQua.SoDienThoai;
-                _moTabAction?.Invoke(1, null); // Chuyển sang Tab Khách hàng (Index 1)
+                _moTabAction?.Invoke(1, null); 
             }
         }
 
-        /// <summary>
-        /// [COMMAND: XỬ LÝ GIAO DIỆN NÚT "TẠO HOÁ ĐƠN"]
-        /// Hàm này chạy khi người dùng bấm nút "🧾 Tạo hoá đơn" sau khi đã chọn khách hàng thành công từ gợi ý,
-        /// giúp điều hướng sang Tab Đơn hàng kèm theo mã khách hàng vừa chọn.
-        /// </summary>
         private void BtnTaoHoaDon_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
             if (_khachHangTimThay != null)
             {
-                // Chuyển sang Tab Đơn hàng (Index 2) và truyền MaKH
                 _moTabAction?.Invoke(2, _khachHangTimThay.MaKH);
             }
         }
-
-        // private Border TaoTheNho(string tieuDe, TextBlock txtGiaTri, string maMau)
-        // {
-        //     var mau = new SolidColorBrush(Color.Parse(maMau));
-        //     txtGiaTri.FontSize = 18;
-        //     txtGiaTri.FontWeight = FontWeight.Bold;
-        //     txtGiaTri.Foreground = mau;
-
-        //     var noiDung = new StackPanel { Margin = new Thickness(12, 8, 12, 8), Spacing = 6 };
-        //     noiDung.Children.Add(new TextBlock { Text = tieuDe, FontSize = 12, Foreground = Brushes.DimGray });
-        //     noiDung.Children.Add(txtGiaTri);
-
-        //     return new Border
-        //     {
-        //         Width = 190,
-        //         Height = 75,
-        //         Background = Brushes.White,
-        //         BorderBrush = mau,
-        //         BorderThickness = new Thickness(3, 0, 0, 0),
-        //         Margin = new Thickness(0, 0, 10, 10),
-        //         Child = noiDung
-        //     };
-        // }
     }
 }

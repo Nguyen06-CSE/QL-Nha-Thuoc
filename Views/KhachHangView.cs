@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
@@ -6,29 +8,24 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.VisualTree;
 using QuanLyKhachHang.Helpers;
 using QuanLyKhachHang.Models;
 using QuanLyKhachHang.Services;
+using Avalonia.Media.Imaging;
+using System;
 
 namespace QuanLyKhachHang.Views
 {
     /// <summary>
-    /// Màn hình Quản lý khách hàng:
-    /// - Hiển thị danh sách khách hàng
-    /// - Tìm kiếm tức thời theo tên / SĐT / mã KH
-    /// - Thêm / Sửa / Xóa khách hàng
-    /// - Sau khi thêm, sửa, xóa dữ liệu sẽ cập nhật ngay trên màn hình
+    /// Màn hình Quản lý khách hàng: bảng danh sách, ô tìm kiếm tức thời
+    /// (theo tên / SĐT / mã KH) và 3 nút Thêm / Sửa / Xoá.
     /// </summary>
     public class KhachHangView : UserControl
     {
         private readonly DataService _data;
-
-        private readonly TextBox _txtTimKiem = new()
-        {
-            Width = 320,
-            Watermark = "Nhập để tìm..."
-        };
-
+        private readonly TextBox _txtTimKiem = new() { Width = 320, Watermark = "Nhập để tìm..." };
         private readonly ListBox _listBox = new();
 
         private KhachHang? _dangChon;
@@ -37,10 +34,7 @@ namespace QuanLyKhachHang.Views
         {
             _data = data;
 
-            var goc = new StackPanel
-            {
-                Spacing = 12
-            };
+            var goc = new StackPanel { Spacing = 12 };
 
             goc.Children.Add(new TextBlock
             {
@@ -49,30 +43,15 @@ namespace QuanLyKhachHang.Views
                 FontWeight = FontWeight.Bold
             });
 
-            goc.Children.Add(new TextBlock
-            {
-                Text = "🔍 Tìm kiếm (theo tên / SĐT / mã KH):",
-                FontSize = 13
-            });
+            goc.Children.Add(new TextBlock { Text = "🔍 Tìm kiếm (theo tên / SĐT / mã KH):", FontSize = 13 });
 
-            var hangTimKiem = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Spacing = 10
-            };
+            var hangTimKiem = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+            _txtTimKiem.TextChanged += (s, e) => TaiLaiDuLieu(); // tìm kiếm tức thời
 
-            // ================= TÌM KIẾM =================
-
-            _txtTimKiem.TextChanged += (s, e) =>
-            {
-                TaiLaiDuLieu();
-            };
-
-            // ================= NÚT =================
-
-            var btnThem = TaoNut("➕ Thêm", "#5B8EF2");
-            var btnSua = TaoNut("✏️ Sửa", "#F0B84D");
-            var btnXoa = TaoNut("🗑️ Xoá", "#E4574C");
+            // Sử dụng hình ảnh từ thư mục docs/imagess/
+            var btnThem = TaoNut("Thêm", "docs/imagess/thêm.png", "#2563EB");
+            var btnSua = TaoNut("Sửa", "docs/imagess/sửa.png", "#EAB308");
+            var btnXoa = TaoNut("Xoá", "docs/imagess/trash.png", "#DC2626");
 
             btnThem.Click += BtnThem_Click;
             btnSua.Click += BtnSua_Click;
@@ -82,126 +61,100 @@ namespace QuanLyKhachHang.Views
             hangTimKiem.Children.Add(btnThem);
             hangTimKiem.Children.Add(btnSua);
             hangTimKiem.Children.Add(btnXoa);
-
             goc.Children.Add(hangTimKiem);
 
-            // ================= CHỌN KHÁCH HÀNG =================
+            _listBox.SelectionChanged += (s, e) => _dangChon = _listBox.SelectedItem as KhachHang;
 
-            _listBox.SelectionChanged += (s, e) =>
-            {
-                _dangChon = _listBox.SelectedItem as KhachHang;
-            };
-
-            // Nhấn đúp vào khách hàng để sửa nhanh
             _listBox.DoubleTapped += ListBox_DoubleTapped;
 
-            // ================= BẢNG KHÁCH HÀNG =================
-
-            var khungBang = new Border
-            {
-                Background = Brushes.White,
-                Height = 480,
-                ClipToBounds = true
-            };
-
+            var khungBang = new Border { Background = Brushes.White, Height = 480, ClipToBounds = true };
             khungBang.Child = UiHelpers.TaoBang<KhachHang>(
                 new List<KhachHang>(),
                 new List<ColDef<KhachHang>>
                 {
-                    new(
-                        "Mã KH",
-                        0.8,
-                        kh => kh.MaKH
-                    ),
-
-                    new(
-                        "Họ tên",
-                        2,
-                        kh => kh.HoTen
-                    ),
-
-                    new(
-                        "Số điện thoại",
-                        1.3,
-                        kh => kh.SoDienThoai
-                    ),
-
-                    new(
-                        "Điểm tích luỹ",
-                        1,
-                        kh => kh.DiemTichLuy.ToString()
-                    ),
-
-                    new(
-                        "Ngày tạo",
-                        1.2,
-                        kh => kh.NgayTao.ToString("dd/MM/yyyy")
-                    )
+                    new("Mã KH", 0.8, kh => kh.MaKH),
+                    new("Họ tên", 2, kh => kh.HoTen),
+                    new("Số điện thoại", 1.3, kh => kh.SoDienThoai),
+                    new("Điểm tích luỹ", 1, kh => kh.DiemTichLuy.ToString()),
+                    new("Ngày tạo", 1.2, kh => kh.NgayTao.ToString("dd/MM/yyyy"))
                 },
-                _listBox
-            );
-
+                _listBox);
             goc.Children.Add(khungBang);
 
             Content = goc;
-
-            // Nạp dữ liệu lần đầu
             TaiLaiDuLieu();
         }
 
-        // ============================================================
-        // TẠO NÚT
-        // ============================================================
-
-        private Button TaoNut(string text, string maMau)
+        /// <summary>
+        /// Hàm load Bitmap an toàn từ file ảnh
+        /// </summary>
+        private static Bitmap? TaoBitmap(string duongDan)
         {
+            try
+            {
+                string pathFull = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, duongDan);
+                if (File.Exists(pathFull))
+                    return new Bitmap(pathFull);
+                if (File.Exists(duongDan))
+                    return new Bitmap(duongDan);
+            }
+            catch { }
+            return null;
+        }
+
+        /// <summary>
+        /// Hàm tạo nút bấm có biểu tượng Image + Chuỗi tên thao tác
+        /// </summary>
+        private Button TaoNut(string text, string imagePath, string maMau)
+        {
+            var stack = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 6,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+
+            var bmp = TaoBitmap(imagePath);
+            if (bmp != null)
+            {
+                stack.Children.Add(new Image
+                {
+                    Source = bmp,
+                    Width = 18,
+                    Height = 18,
+                    VerticalAlignment = VerticalAlignment.Center
+                });
+            }
+
+            stack.Children.Add(new TextBlock
+            {
+                Text = text,
+                FontSize = 13,
+                FontWeight = FontWeight.SemiBold,
+                Foreground = Brushes.White,
+                VerticalAlignment = VerticalAlignment.Center
+            });
+
             return new Button
             {
-                Content = text,
-                Width = 100,
+                Content = stack,
+                Padding = new Thickness(12, 8),
                 Background = new SolidColorBrush(Color.Parse(maMau)),
-                Foreground = Brushes.White
+                CornerRadius = new CornerRadius(8),
+                Cursor = new Cursor(StandardCursorType.Hand)
             };
         }
 
-        // ============================================================
-        // TẢI LẠI DỮ LIỆU
-        // ============================================================
-
         private void TaiLaiDuLieu()
         {
-            string tuKhoa = _txtTimKiem.Text?.Trim() ?? string.Empty;
-
-            // Lấy danh sách khách hàng mới
-            var ketQua = _data
-                .TimKiemKhachHang(tuKhoa)
-                .ToList();
-
-            // Quan trọng:
-            // Xóa ItemsSource cũ trước khi gán dữ liệu mới.
-            // Việc này giúp ListBox render lại ngay.
-            _listBox.ItemsSource = null;
-
-            // Gán danh sách mới
+            var ketQua = _data.TimKiemKhachHang(_txtTimKiem.Text ?? string.Empty);
             _listBox.ItemsSource = ketQua;
-
-            // Xóa lựa chọn cũ
-            _listBox.SelectedItem = null;
-            _dangChon = null;
         }
 
-        // ============================================================
-        // THÊM KHÁCH HÀNG
-        // ============================================================
-
-        private async void BtnThem_Click(
-            object? sender,
-            Avalonia.Interactivity.RoutedEventArgs e)
+        private async void BtnThem_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
-            var cuaSo = new KhachHangEditWindow(
-                _data.TaoMaKhachHangMoi()
-            );
-
+            var cuaSo = new KhachHangEditWindow(_data.TaoMaKhachHangMoi());
             if (TopLevel.GetTopLevel(this) is Window parentWindow)
             {
                 await cuaSo.ShowDialog(parentWindow);
@@ -210,41 +163,22 @@ namespace QuanLyKhachHang.Views
             {
                 cuaSo.Show();
             }
-
-            // Nếu người dùng bấm Lưu
             if (cuaSo.KetQua != null)
             {
                 _data.ThemKhachHang(cuaSo.KetQua);
-
-                // Cập nhật bảng NGAY LẬP TỨC
                 TaiLaiDuLieu();
             }
         }
 
-        // ============================================================
-        // SỬA KHÁCH HÀNG
-        // ============================================================
-
-        private async void BtnSua_Click(
-            object? sender,
-            Avalonia.Interactivity.RoutedEventArgs e)
+        private async void BtnSua_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
             if (_dangChon == null)
             {
-                await ThongBaoWindow.ThongBao(
-                    TopLevel.GetTopLevel(this) as Window,
-                    "Thông báo",
-                    "Vui lòng chọn 1 khách hàng cần sửa."
-                );
-
+                await ThongBaoWindow.ThongBao(TopLevel.GetTopLevel(this) as Window, "Thông báo", "Vui lòng chọn 1 khách hàng cần sửa.");
                 return;
             }
 
-            var cuaSo = new KhachHangEditWindow(
-                _dangChon.MaKH,
-                _dangChon
-            );
-
+            var cuaSo = new KhachHangEditWindow(_dangChon.MaKH, _dangChon);
             if (TopLevel.GetTopLevel(this) is Window parentWindow)
             {
                 await cuaSo.ShowDialog(parentWindow);
@@ -253,203 +187,80 @@ namespace QuanLyKhachHang.Views
             {
                 cuaSo.Show();
             }
-
-            // Nếu người dùng bấm Lưu
             if (cuaSo.KetQua != null)
             {
                 _data.SuaKhachHang(cuaSo.KetQua);
-
-                // Cập nhật bảng NGAY LẬP TỨC
                 TaiLaiDuLieu();
             }
         }
 
-        // ============================================================
-        // XÓA KHÁCH HÀNG
-        // ============================================================
-
-        private async void BtnXoa_Click(
-            object? sender,
-            Avalonia.Interactivity.RoutedEventArgs e)
+        private async void BtnXoa_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
-            var cuaSoCha =
-                TopLevel.GetTopLevel(this) as Window;
+            var cuaSoCha = TopLevel.GetTopLevel(this) as Window;
 
             if (_dangChon == null)
             {
-                await ThongBaoWindow.ThongBao(
-                    cuaSoCha,
-                    "Thông báo",
-                    "Vui lòng chọn 1 khách hàng cần xoá."
-                );
-
+                await ThongBaoWindow.ThongBao(cuaSoCha, "Thông báo", "Vui lòng chọn 1 khách hàng cần xoá.");
                 return;
             }
 
-            bool dongY = await ThongBaoWindow.XacNhan(
-                cuaSoCha,
-                "Xác nhận xoá",
-                $"Bạn có chắc muốn xoá khách hàng\n'{_dangChon.HoTen}'?"
-            );
-
-            if (!dongY)
-                return;
-
-            // Lưu mã khách hàng trước khi xóa
-            string maKH = _dangChon.MaKH;
-
-            // Xóa trong DataService
-            _data.XoaKhachHang(maKH);
-
-            // Cập nhật bảng NGAY LẬP TỨC
-            TaiLaiDuLieu();
+            bool dongY = await ThongBaoWindow.XacNhan(cuaSoCha, "Xác nhận xoá", $"Bạn có chắc muốn xoá khách hàng \n'{_dangChon.HoTen}'?");
+            if (dongY)
+            {
+                _data.XoaKhachHang(_dangChon.MaKH);
+                TaiLaiDuLieu();
+            }
         }
 
-        // ============================================================
-        // NHẤN ĐÚP - SỬA NHANH
-        // ============================================================
-
-        private async void ListBox_DoubleTapped(
-            object? sender,
-            TappedEventArgs e)
+        private async void ListBox_DoubleTapped(object? sender, TappedEventArgs e)
         {
-            if (_dangChon == null)
-                return;
+            if (_dangChon == null) return;
 
-            var container =
-                _listBox.ContainerFromItem(_dangChon);
-
-            if (container == null)
-                return;
+            var container = _listBox.ContainerFromItem(_dangChon);
+            if (container == null) return;
 
             var editPopup = new Window
             {
                 Title = "Sửa nhanh khách hàng",
                 Width = 350,
                 Height = 160,
-                WindowStartupLocation =
-                    WindowStartupLocation.CenterOwner,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 CanResize = false
             };
 
-            var panel = new StackPanel
-            {
-                Spacing = 10,
-                Margin = new Thickness(15)
-            };
-
-            var txtHoTen = new TextBox
-            {
-                Text = _dangChon.HoTen,
-                Watermark = "Họ tên"
-            };
-
-            var txtSdt = new TextBox
-            {
-                Text = _dangChon.SoDienThoai,
-                Watermark = "Số điện thoại"
-            };
-
-            var btnLuu = new Button
-            {
-                Content = "💾 Lưu (Enter)",
-                Background =
-                    new SolidColorBrush(
-                        Color.Parse("#4CAF7D")
-                    ),
+            var panel = new StackPanel { Spacing = 10, Margin = new Thickness(15) };
+            
+            var txtHoTen = new TextBox { Text = _dangChon.HoTen, Watermark = "Họ tên" };
+            var txtSdt = new TextBox { Text = _dangChon.SoDienThoai, Watermark = "Số điện thoại" };
+            
+            var btnLuu = new Button 
+            { 
+                Content = "💾 Lưu (Enter)", 
+                Background = new SolidColorBrush(Color.Parse("#16A34A")), 
                 Foreground = Brushes.White,
-                HorizontalAlignment =
-                    HorizontalAlignment.Right
+                HorizontalAlignment = HorizontalAlignment.Right
             };
 
-            panel.Children.Add(
-                new TextBlock
-                {
-                    Text = "Chỉnh sửa thông tin nhanh:",
-                    FontWeight = FontWeight.Bold
-                }
-            );
-
+            panel.Children.Add(new TextBlock { Text = "Chỉnh sửa thông tin nhanh:", FontWeight = FontWeight.Bold });
             panel.Children.Add(txtHoTen);
             panel.Children.Add(txtSdt);
             panel.Children.Add(btnLuu);
 
             editPopup.Content = panel;
 
-            // ========================================================
-            // HÀM LƯU SỬA NHANH
-            // ========================================================
-
-            async void LuuVaDong()
+            void LuuVaDong()
             {
-                var ten =
-                    txtHoTen.Text?.Trim() ?? "";
+                _dangChon.HoTen = txtHoTen.Text;
+                _dangChon.SoDienThoai = txtSdt.Text;
 
-                var sdt =
-                    txtSdt.Text?.Trim() ?? "";
-
-                // Kiểm tra họ tên
-                if (string.IsNullOrWhiteSpace(ten))
-                {
-                    await ThongBaoWindow.ThongBao(
-                        editPopup,
-                        "Thiếu thông tin",
-                        "Vui lòng nhập họ tên."
-                    );
-
-                    return;
-                }
-
-                // Kiểm tra số điện thoại
-                if (
-                    sdt.Length != 10 ||
-                    !sdt.All(char.IsDigit) ||
-                    !sdt.StartsWith("0")
-                )
-                {
-                    await ThongBaoWindow.ThongBao(
-                        editPopup,
-                        "Số điện thoại không hợp lệ",
-                        "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0."
-                    );
-
-                    return;
-                }
-
-                // Cập nhật đối tượng đang chọn
-                _dangChon.HoTen = ten;
-                _dangChon.SoDienThoai = sdt;
-
-                // Lưu xuống DataService
                 _data.SuaKhachHang(_dangChon);
-
-                // Cập nhật bảng NGAY LẬP TỨC
                 TaiLaiDuLieu();
-
-                // Đóng cửa sổ
                 editPopup.Close();
             }
 
-            btnLuu.Click += (s, ev) =>
-            {
-                LuuVaDong();
-            };
-
-            txtHoTen.KeyDown += (s, ev) =>
-            {
-                if (ev.Key == Key.Enter)
-                    LuuVaDong();
-            };
-
-            txtSdt.KeyDown += (s, ev) =>
-            {
-                if (ev.Key == Key.Enter)
-                    LuuVaDong();
-            };
-
-            // ========================================================
-            // HIỂN THỊ CỬA SỔ
-            // ========================================================
+            btnLuu.Click += (s, ev) => LuuVaDong();
+            txtHoTen.KeyDown += (s, ev) => { if (ev.Key == Key.Enter) LuuVaDong(); };
+            txtSdt.KeyDown += (s, ev) => { if (ev.Key == Key.Enter) LuuVaDong(); };
 
             if (TopLevel.GetTopLevel(this) is Window parentWindow)
             {
